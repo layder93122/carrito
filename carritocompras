@@ -1,0 +1,60 @@
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.logging.Logger;
+
+// --- CLASE PRODUCTO ---
+class Producto {
+    private String nombre;
+    private BigDecimal precio;
+
+    public Producto(String nombre, BigDecimal precio) {
+        this.nombre = nombre;
+        this.precio = precio;
+    }
+
+    public String getNombre() { return nombre; }
+    public BigDecimal getPrecio() { return precio; }
+}
+
+// --- CLASE CARRITO (Lógica de Negocio) ---
+class Carrito {
+    // SONAR ALERT: Te sugerirá que 'items' sea private y final
+    List<Producto> items = new ArrayList<>(); 
+
+    public void agregar(Producto p) {
+        if (p == null) return; // Validación básica
+        items.add(p);
+    }
+
+    public BigDecimal calcularTotal(BigDecimal descuento) {
+        BigDecimal total = BigDecimal.ZERO;
+        
+        // SONAR ALERT: Sugerirá usar Java Streams para simplificar este bucle
+        for (Producto p : items) {
+            total = total.add(p.getPrecio());
+        }
+
+        // Error de lógica común: No validar si el descuento es nulo antes de restar
+        return total.subtract(descuento); 
+    }
+}
+
+// --- CLASE PRINCIPAL ---
+public class AppCarrito {
+    // SONAR ALERT: Te pedirá usar un Logger en lugar de System.out.println
+    public static void main(String[] args) {
+        Carrito miCarrito = new Carrito();
+        
+        miCarrito.agregar(new Producto("Laptop", new BigDecimal("1200.50")));
+        miCarrito.agregar(new Producto("Mouse", new BigDecimal("25.00")));
+
+        // Simulamos un descuento de 50.00
+        BigDecimal totalFinal = miCarrito.calcularTotal(new BigDecimal("50.00"));
+
+        System.out.println("El total a pagar es: " + totalFinal);
+        
+        // SONAR ALERT: Variable declarada pero no usada (si creas una y la dejas ahí)
+        int variableInutil = 10; 
+    }
+}
